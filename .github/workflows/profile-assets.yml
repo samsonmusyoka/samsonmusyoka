@@ -1,9 +1,11 @@
 name: profile-assets
 
 # Maintains the SKMusyoka GitHub profile identity.
-#   1. Validate that every README-referenced asset exists and parses.
+#   1. Validate that every README-referenced asset exists and parses as XML.
 #   2. Regenerate assets/hero.svg from profile.config.json.
-#   3. Commit the result only when content actually changed.
+#   3. Commit only when the generated output actually differs.
+#
+# Only assets/hero.svg is machine-generated; see docs/GENERATING-ASSETS.md.
 
 on:
   workflow_dispatch:
@@ -15,7 +17,7 @@ on:
       - README.md
       - .github/workflows/profile-assets.yml
   schedule:
-    # Monthly freshness check at 04:17 UTC on the 3rd — quiet hour, low minute usage.
+    # Monthly validation-only check, 04:17 UTC on the 3rd.
     - cron: "17 4 3 * *"
 
 permissions:
@@ -42,7 +44,7 @@ jobs:
         run: python3 scripts/build_assets.py --check
 
   regenerate:
-    name: Regenerate SVG assets
+    name: Regenerate hero banner
     needs: validate
     runs-on: ubuntu-latest
     if: github.event_name != 'schedule'
@@ -59,18 +61,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate assets from profile.config.json
+      - name: Generate assets/hero.svg from profile.config.json
         run: python3 scripts/build_assets.py
 
-      - name: Commit changes when assets differ
+      - name: Commit when the generated hero differs
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No asset changes to commit."
+          if git diff --quiet -- assets/hero.svg; then
+            echo "Generated hero matches the committed asset; nothing to do."
             exit 0
           fi
-          git add assets/
-          git commit -m "chore(profile): regenerate assets from profile.config.json [skip ci]"
+          git add assets/hero.svg
+          git commit -m "chore(profile): regenerate hero from profile.config.json [skip ci]"
           git push origin HEAD:main
