@@ -33,7 +33,7 @@ README_PATH = ROOT / "README.md"
 ASSETS_DIR = ROOT / "assets"
 SIZE_BUDGET = 90_000
 SLOT_SECONDS = 2
-# The template legitimately contains placeholder tokens, so it is excluded from token checks.
+# The template legitimately contains placeholder tokens, so it is excluded from those checks.
 TEMPLATE_NAME = "hero.template.svg"
 
 
@@ -132,6 +132,12 @@ def readme_asset_references() -> list[str]:
 
 
 def validate() -> list[str]:
+    """Check config-driven output and every committed asset.
+
+    Motion policy: an asset that animates must ship a prefers-reduced-motion fallback.
+    Deliberately static assets (hero-static.svg and any file with no animation) are not
+    required to declare one, because there is no motion to reduce.
+    """
     problems: list[str] = []
 
     for reference in readme_asset_references():
@@ -149,10 +155,11 @@ def validate() -> list[str]:
             problems.append(f"{asset.name} exceeds the {SIZE_BUDGET // 1000} KB size budget")
         if asset.name == TEMPLATE_NAME:
             continue
-        if "prefers-reduced-motion" not in body:
-            problems.append(f"{asset.name} has no prefers-reduced-motion fallback")
         if "__" in body:
             problems.append(f"{asset.name} still contains unsubstituted template tokens")
+        animates = "animation:" in body or "@keyframes" in body
+        if animates and "prefers-reduced-motion" not in body:
+            problems.append(f"{asset.name} animates but has no prefers-reduced-motion fallback")
 
     return problems
 
@@ -175,9 +182,8 @@ def main() -> int:
     if args.check:
         problems = validate()
         if problems:
-            print("::error::validation failed", file=sys.stderr)
             for problem in problems:
-                print(f"  - {problem}", file=sys.stderr)
+                print(f"::error::{problem}", file=sys.stderr)
             return 1
         print("OK: config valid, assets well-formed, README references intact.")
         return 0
@@ -195,7 +201,7 @@ def main() -> int:
     problems = validate()
     if problems:
         for problem in problems:
-            print(f"warning: {problem}", file=sys.stderr)
+            print(f"::error::{problem}", file=sys.stderr)
         return 1
     print("OK: assets valid.")
     return 0
