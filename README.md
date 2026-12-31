@@ -9,7 +9,7 @@
 
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Samson Musyoka, known as SKMusyoka — Cloud Engineer, Automation Engineer and ICT Automation Specialist based in Nairobi, Kenya. Animated 3D-inspired cloud infrastructure core with orbiting network nodes, flowing data paths, a perspective grid and a rotating engineering tagline." />
+<img src="assets/hero.svg?v=1.2.0" width="100%" alt="Samson Musyoka, known as SKMusyoka — Cloud Engineer, Automation Engineer and ICT Automation Specialist based in Nairobi, Kenya. Animated 3D-inspired cloud infrastructure core with orbiting network nodes, flowing data paths, a perspective grid and a rotating engineering tagline." />
 
 </div>
 
@@ -77,7 +77,7 @@ monitoring, reporting and service automation for real environments.
 ## Technology Stack
 
 <div align="center">
-<img src="assets/stack.svg" width="100%" alt="SKMusyoka technology stack grouped by discipline: C sharp, .NET 8, WPF, PowerShell and n8n for automation; AWS, Linux, networking and CI/CD for cloud; PHP 8, MySQL, Python and REST APIs for backend; TypeScript, React, Astro and Tailwind for frontend; LLM agents, OCR, RAG and Vosk for applied AI; JSON-LD, semantic HTML, PWA and accessibility for quality and SEO." />
+<img src="assets/stack.svg?v=1.2.0" width="100%" alt="SKMusyoka technology stack grouped by discipline: C sharp, .NET 8, WPF, PowerShell and n8n for automation; AWS, Linux, networking and CI/CD for cloud; PHP 8, MySQL, Python and REST APIs for backend; TypeScript, React, Astro and Tailwind for frontend; LLM agents, OCR, RAG and Vosk for applied AI; JSON-LD, semantic HTML, PWA and accessibility for quality and SEO." />
 </div>
 
 The stack below reflects my confirmed engineering experience and published work.
@@ -162,7 +162,7 @@ are part of the pipeline rather than an afterthought.
 ## GitHub Analytics
 
 <div align="center">
-<img src="assets/stats.svg" width="100%" alt="Verified GitHub dashboard for SKMusyoka as at 31 December 2026: 47 public repositories, 4 stars earned, 6 flagship projects, member since September 2024, based in Nairobi Kenya, with PHP, C sharp, TypeScript, Python and PowerShell as the primary languages by repository bytes." />
+<img src="assets/stats.svg?v=1.2.0" width="100%" alt="Verified GitHub dashboard for SKMusyoka as at 31 December 2026: 47 public repositories, 4 stars earned, 6 flagship projects, member since September 2024, based in Nairobi Kenya, with PHP, C sharp, TypeScript, Python and PowerShell as the primary languages by repository bytes." />
 </div>
 
 The panel above is generated from **verified GitHub API values** and committed locally.

@@ -161,7 +161,7 @@ def readme_asset_references() -> list[str]:
     for chunk in markdown.split('src="')[1:]:
         target = chunk.split('"', 1)[0]
         if not target.startswith(("http://", "https://", "mailto:")):
-            references.append(target)
+            references.append(target.split("?", 1)[0].split("#", 1)[0])
     return sorted(set(references))
 
 
