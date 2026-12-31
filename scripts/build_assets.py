@@ -13,8 +13,8 @@ Standard library only. No dependencies, no network access, no build step.
 
 The template approach is deliberate: the hero layout is hand-tuned composition, while the
 identity strings, palette, fonts and tagline rotation are configuration. Substituting tokens
-keeps the design stable while the content stays editable, and avoids brace-escaping bugs that
-f-string templates would introduce around the embedded CSS.
+keeps the design stable while the content stays editable, and avoids the brace-escaping that an
+f-string would require around the embedded CSS.
 """
 
 from __future__ import annotations
@@ -33,6 +33,8 @@ README_PATH = ROOT / "README.md"
 ASSETS_DIR = ROOT / "assets"
 SIZE_BUDGET = 90_000
 SLOT_SECONDS = 2
+# The template legitimately contains placeholder tokens, so it is excluded from token checks.
+TEMPLATE_NAME = "hero.template.svg"
 
 
 def xml_escape(value: str) -> str:
@@ -53,10 +55,14 @@ def tagline_css(count: int) -> str:
         f"{slot:.2f}%,100%{{opacity:0;transform:translateY(-9px)}}}}\n"
     )
     base = f"    .tag{{opacity:0;animation:tag {cycle}s ease-in-out infinite}}\n"
-    delays = "    " + "".join(
-        f".t{i}{{animation-delay:-{(i - 1) * SLOT_SECONDS}s}}"
-        for i in range(1, count + 1)
-    ) + "\n"
+    delays = (
+        "    "
+        + "".join(
+            f".t{i}{{animation-delay:-{(i - 1) * SLOT_SECONDS}s}}"
+            for i in range(1, count + 1)
+        )
+        + "\n"
+    )
     return keyframes + base + delays
 
 
@@ -141,7 +147,9 @@ def validate() -> list[str]:
             problems.append(f"{asset.name} is not well-formed XML: {error}")
         if len(body.encode("utf-8")) > SIZE_BUDGET:
             problems.append(f"{asset.name} exceeds the {SIZE_BUDGET // 1000} KB size budget")
-        if "prefers-reduced-motion" not in body and asset.name != "hero.template.svg":
+        if asset.name == TEMPLATE_NAME:
+            continue
+        if "prefers-reduced-motion" not in body:
             problems.append(f"{asset.name} has no prefers-reduced-motion fallback")
         if "__" in body:
             problems.append(f"{asset.name} still contains unsubstituted template tokens")
@@ -174,8 +182,13 @@ def main() -> int:
         print("OK: config valid, assets well-formed, README references intact.")
         return 0
 
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    hero = build_hero(config, template)
+    try:
+        template = TEMPLATE_PATH.read_text(encoding="utf-8")
+        hero = build_hero(config, template)
+    except (OSError, ValueError) as error:
+        print(f"::error::generation failed: {error}", file=sys.stderr)
+        return 1
+
     HERO_PATH.write_text(hero, encoding="utf-8")
     print(f"generated assets/hero.svg ({len(hero.encode('utf-8')):,} bytes)")
 
