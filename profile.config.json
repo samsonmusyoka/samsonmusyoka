@@ -1,0 +1,92 @@
+{
+  "$schema": "./schema/profile.schema.json",
+  "meta": {
+    "system": "SKMusyoka Profile Forge",
+    "version": "1.0.0",
+    "description": "Single source of truth for the GitHub profile identity. Edit this file, then run the profile-assets workflow to regenerate SVG assets and validate README references.",
+    "updated": "2026-12-31"
+  },
+  "identity": {
+    "legal_name": "Samson Musyoka",
+    "brand": "SKMusyoka",
+    "github_login": "samsonmusyoka",
+    "display_name_upper": "SAMSON MUSYOKA",
+    "location": "Nairobi, Kenya",
+    "portfolio": "https://skmusyoka.in/",
+    "x_handle": "skmusyoka_",
+    "roles": [
+      "CLOUD ENGINEER",
+      "AUTOMATION ENGINEER",
+      "ICT AUTOMATION SPECIALIST"
+    ]
+  },
+  "theme": {
+    "name": "neon",
+    "palette": {
+      "midnight": "#080B14",
+      "navy": "#10182A",
+      "electric_blue": "#00A7D1",
+      "cyan": "#00E5FF",
+      "purple": "#8B5CF6",
+      "white": "#F8FAFC",
+      "muted": "#94A3B8"
+    },
+    "typography": {
+      "display": "'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif",
+      "technical": "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace"
+    }
+  },
+  "tagline_rotation": [
+    "Cloud Engineering",
+    "Automation Engineering",
+    "Infrastructure as Code",
+    "DevOps Engineering",
+    "Cloud Automation",
+    "ICT Automation"
+  ],
+  "specializations": ["Cloud Engineering", "Automation Engineering", "ICT Automation"],
+  "stack": {
+    "Automation & Agents": ["C#", ".NET 8", "WPF", "PowerShell", "n8n"],
+    "Cloud & Infrastructure": ["AWS", "Linux", "Networking", "CI / CD"],
+    "Backend & Data": ["PHP 8", "MySQL", "Python", "REST / API"],
+    "Frontend & Interfaces": ["TypeScript", "React", "Astro", "Tailwind"],
+    "Applied AI": ["LLM agents", "OCR", "RAG", "Vosk STT"],
+    "Quality & SEO": ["JSON-LD", "Semantic HTML", "PWA", "A11y"]
+  },
+  "flagship_projects": [
+    {
+      "name": "skmusyoka-portfolio",
+      "repo": "samsonmusyoka/skmusyoka-portfolio",
+      "category": "CLOUD / SEO / 3D",
+      "summary": "React Three Fiber particle-cloud hero, Framer Motion, Tailwind, JSON-LD Person schema and a PHP 8 backend."
+    },
+    {
+      "name": "ScreenAgent",
+      "repo": "samsonmusyoka/ScreenAgent",
+      "category": "DESKTOP AUTOMATION",
+      "summary": ".NET 8 / WPF computer-use agent with OCR and UI-Automation awareness, voice and text input, LLM planning, scheduler and TTS."
+    },
+    {
+      "name": "verdant-farm-os",
+      "repo": "samsonmusyoka/verdant-farm-os",
+      "category": "PLATFORM / DATA",
+      "summary": "PHP 8 and MySQL 8 management platform with KPI dashboard, reports, JSON API and authenticated sessions."
+    }
+  ],
+  "verified_metrics": {
+    "as_of": "2026-12-31",
+    "source": "GitHub REST API /users/samsonmusyoka and /search/repositories",
+    "public_repositories": 46,
+    "stars_earned": 4,
+    "repositories_with_description": 7,
+    "repositories_with_topics": 4,
+    "member_since": "2024-09-07",
+    "primary_languages_ranked": ["PHP", "PowerShell", "C#", "TypeScript", "Astro", "HTML", "Python"]
+  },
+  "integrity_rules": [
+    "Do not fabricate stars, streaks, commits, trophies, certifications or employment history.",
+    "Do not list a technology unless it appears in published code on this account.",
+    "Omit unverified third-party statistics rather than guessing.",
+    "Private repository counts and private repository contents must never be published."
+  ]
+}
