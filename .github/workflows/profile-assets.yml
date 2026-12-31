@@ -1,0 +1,76 @@
+name: profile-assets
+
+# Maintains the SKMusyoka GitHub profile identity.
+#   1. Validate that every README-referenced asset exists and parses.
+#   2. Regenerate assets/hero.svg from profile.config.json.
+#   3. Commit the result only when content actually changed.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - profile.config.json
+      - scripts/build_assets.py
+      - README.md
+      - .github/workflows/profile-assets.yml
+  schedule:
+    # Monthly freshness check on 04:17 UTC on the 3rd — quiet hour, low minute usage.
+    - cron: "17 4 3 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate identity assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@906c6664cc198312393ad968725bf4a98a5a680c # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Validate config, assets and README references
+        run: python3 scripts/build_assets.py --check
+
+  regenerate:
+    name: Regenerate SVG assets
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@906c6664cc198312393ad968725bf4a98a5a680c # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Generate assets from profile.config.json
+        run: python3 scripts/build_assets.py
+
+      - name: Commit changes when assets differ
+        run: |
+          set -euo pipefail
+          git config user.name  "skmusyoka-profile-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git add assets/ README.md
+          git commit -m "chore(profile): regenerate assets from profile.config.json [skip ci]"
+          git push origin HEAD:main
