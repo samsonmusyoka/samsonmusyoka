@@ -76,15 +76,15 @@
   "verified_metrics": {
     "as_of": "2026-12-31",
     "source": "GitHub REST API /users/samsonmusyoka and /search/repositories",
-    "public_repositories": 47,
+    "public_repositories": 48,
     "stars_earned": 4,
     "contributions_last_12_months": 117,
     "contributions_source": "GitHub GraphQL contributionsCollection",
-    "repositories_with_description": 8,
-    "repositories_with_topics": 4,
+    "repositories_with_description": 9,
+    "repositories_with_topics": 5,
     "member_since": "2024-09-07",
     "primary_languages_ranked": ["PHP", "C#", "TypeScript", "Python", "PowerShell"],
-    "notes": "47 includes the samsonmusyoka/samsonmusyoka profile repository created on 2026-12-31; there were 46 before it. Counts are point-in-time."
+    "notes": "48 includes the profile repository and a new samsonmusyoka-portfolio repository created on 2026-12-31. Counts are point-in-time."
   },
   "integrity_rules": [
     "Do not fabricate stars, streaks, commits, trophies, certifications or employment history.",

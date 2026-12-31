@@ -74,6 +74,6 @@ jobs:
             echo "Generated hero matches the committed asset; nothing to do."
             exit 0
           fi
-          git add assets/hero.svg
+          git add assets/hero.svg assets/hero-*.svg
           git commit -m "chore(profile): regenerate hero from profile.config.json [skip ci]"
           git push origin HEAD:main

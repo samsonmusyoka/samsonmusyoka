@@ -155,6 +155,11 @@ def build_hero(config: dict, template: str) -> str:
     return output
 
 
+def versioned_hero_path(config: dict) -> Path:
+    version = config.get("meta", {}).get("version", "unversioned")
+    return ASSETS_DIR / f"hero-{version}.svg"
+
+
 def readme_asset_references() -> list[str]:
     markdown = README_PATH.read_text(encoding="utf-8")
     references = []
@@ -232,6 +237,9 @@ def main() -> int:
             return 1
         if HERO_PATH.read_text(encoding="utf-8") != expected:
             problems.append("assets/hero.svg is stale; run scripts/build_assets.py")
+        versioned = versioned_hero_path(config)
+        if not versioned.exists() or versioned.read_text(encoding="utf-8") != expected:
+            problems.append(f"{versioned.name} is missing or stale; run scripts/build_assets.py")
         problems.extend(validate())
         if problems:
             for problem in problems:
@@ -248,7 +256,9 @@ def main() -> int:
         return 1
 
     HERO_PATH.write_text(hero, encoding="utf-8")
-    print(f"generated assets/hero.svg ({len(hero.encode('utf-8')):,} bytes)")
+    versioned = versioned_hero_path(config)
+    versioned.write_text(hero, encoding="utf-8")
+    print(f"generated assets/hero.svg and {versioned.name} ({len(hero.encode('utf-8')):,} bytes)")
 
     problems = validate()
     if problems:
