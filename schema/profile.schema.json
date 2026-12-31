@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/samsonmusyoka/samsonmusyoka/schema/profile.schema.json",
+  "title": "SKMusyoka Profile Forge configuration",
+  "description": "Schema for profile.config.json, the single source of truth for the GitHub profile identity.",
+  "type": "object",
+  "required": ["identity", "theme", "tagline_rotation", "specializations", "verified_metrics"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "system": { "type": "string" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "description": { "type": "string" },
+        "updated": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    },
+    "identity": {
+      "type": "object",
+      "required": ["legal_name", "brand", "github_login", "display_name_upper", "location", "roles"],
+      "additionalProperties": false,
+      "properties": {
+        "legal_name": { "type": "string", "minLength": 1 },
+        "brand": { "type": "string", "minLength": 1 },
+        "github_login": { "type": "string", "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" },
+        "display_name_upper": { "type": "string", "minLength": 1 },
+        "location": { "type": "string", "minLength": 1 },
+        "portfolio": { "type": "string", "format": "uri" },
+        "x_handle": { "type": "string" },
+        "roles": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": ["name", "palette", "typography"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "palette": {
+          "type": "object",
+          "required": [
+            "midnight", "navy", "electric_blue", "cyan", "purple", "white", "muted"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "midnight": { "$ref": "#/$defs/hexColor" },
+            "navy": { "$ref": "#/$defs/hexColor" },
+            "electric_blue": { "$ref": "#/$defs/hexColor" },
+            "cyan": { "$ref": "#/$defs/hexColor" },
+            "purple": { "$ref": "#/$defs/hexColor" },
+            "white": { "$ref": "#/$defs/hexColor" },
+            "muted": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "required": ["display", "technical"],
+          "additionalProperties": false,
+          "properties": {
+            "display": { "type": "string", "minLength": 1 },
+            "technical": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "tagline_rotation": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 1, "maxLength": 34 },
+      "description": "Rotating hero taglines. Every entry must be a capability evidenced by published code."
+    },
+    "specializations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "stack": {
+      "type": "object",
+      "propertyNames": { "type": "string", "minLength": 1 },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 }
+      },
+      "maxProperties": 8
+    },
+    "flagship_projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["name", "repo", "category", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "repo": { "type": "string", "pattern": "^samsonmusyoka/[A-Za-z0-9._-]+$" },
+          "category": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 20 }
+        }
+      }
+    },
+    "verified_metrics": {
+      "type": "object",
+      "required": ["as_of", "source", "public_repositories", "stars_earned", "member_since"],
+      "additionalProperties": false,
+      "properties": {
+        "as_of": { "type": "string", "format": "date" },
+        "source": { "type": "string", "minLength": 1 },
+        "public_repositories": { "type": "integer", "minimum": 0 },
+        "stars_earned": { "type": "integer", "minimum": 0 },
+        "repositories_with_description": { "type": "integer", "minimum": 0 },
+        "repositories_with_topics": { "type": "integer", "minimum": 0 },
+        "member_since": { "type": "string", "format": "date" },
+        "primary_languages_ranked": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "notes": { "type": "string" }
+      },
+      "description": "Point-in-time values taken from the GitHub API. Never hand-edit a number here without re-verifying it."
+    },
+    "integrity_rules": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+  }
+}
