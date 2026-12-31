@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 240" width="1280" height="240" role="img" aria-label="Automation workflow pipeline with five stages: trigger, intake, logic, execute and verify, with a feedback loop that routes failures back for retry or escalation">
+<title>SKMusyoka — automation workflow pipeline</title>
+<defs>
+  <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080B14"/><stop offset="1" stop-color="#10182A"/></linearGradient>
+  <style>
+    text{font-family:'Segoe UI',system-ui,Helvetica,Arial,sans-serif}
+    .m{font-family:'JetBrains Mono',Consolas,monospace}
+    @keyframes flow{to{stroke-dashoffset:-64}}
+    @keyframes hit{0%,70%,100%{opacity:.3}18%{opacity:1}}
+    .w{stroke-dasharray:6 10;animation:flow 2s linear infinite}
+    .st{animation:hit 5s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}.st{opacity:1}}
+  </style>
+</defs>
+<rect width="1280" height="240" rx="16" fill="url(#aBg)"/>
+<text x="40" y="46" font-size="22" font-weight="800" letter-spacing="2.6" fill="#F8FAFC">AUTOMATION PIPELINE</text>
+<text x="40" y="70" class="m" font-size="12" letter-spacing="1.4" fill="#94A3B8">trigger → intake → logic → execute → verify → report</text>
+
+<path class="w" d="M96 132 h1088" stroke="#00A7D1" stroke-opacity="0.55" fill="none"/>
+
+<g class="st"><rect x="60" y="98" width="184" height="68" rx="12" fill="#10182A" stroke="#00A7D1" stroke-width="1.6"/>
+  <circle cx="92" cy="132" r="12" fill="none" stroke="#00E5FF" stroke-width="1.8"/><circle cx="92" cy="132" r="4" fill="#00E5FF"/>
+  <text x="116" y="126" class="m" font-size="10" letter-spacing="1.6" fill="#00E5FF">01</text><text x="116" y="148" font-size="15" font-weight="700" fill="#F8FAFC">TRIGGER</text>
+  <text x="152" y="186" text-anchor="middle" class="m" font-size="11" fill="#94A3B8">schedule · webhook · event</text></g>
+
+<g class="st" style="animation-delay:-4s"><rect x="300" y="98" width="184" height="68" rx="12" fill="#10182A" stroke="#00A7D1" stroke-width="1.6"/>
+  <path d="M330 132 h22 m-8 -8 l8 8 -8 8" stroke="#00E5FF" stroke-width="1.8" fill="none"/>
+  <text x="360" y="126" class="m" font-size="10" letter-spacing="1.6" fill="#00E5FF">02</text><text x="360" y="148" font-size="15" font-weight="700" fill="#F8FAFC">INTAKE</text>
+  <text x="392" y="186" text-anchor="middle" class="m" font-size="11" fill="#94A3B8">validate · normalise</text></g>
+
+<g class="st" style="animation-delay:-3s"><rect x="540" y="98" width="184" height="68" rx="12" fill="#10182A" stroke="#00E5FF" stroke-width="1.6"/>
+  <path d="M570 124 h20 v16 h-20 z M580 118 v6 M580 140 v6 M564 132 h6 M590 132 h10" stroke="#00E5FF" stroke-width="1.8" fill="none"/>
+  <text x="600" y="126" class="m" font-size="10" letter-spacing="1.6" fill="#00E5FF">03</text><text x="600" y="148" font-size="15" font-weight="700" fill="#F8FAFC">LOGIC</text>
+  <text x="632" y="186" text-anchor="middle" class="m" font-size="11" fill="#94A3B8">rules · LLM · RAG</text></g>
+
+<g class="st" style="animation-delay:-2s"><rect x="780" y="98" width="184" height="68" rx="12" fill="#10182A" stroke="#8B5CF6" stroke-width="1.6"/>
+  <path d="M810 140 v-16 l12 9 12 -9 v16" stroke="#8B5CF6" stroke-width="1.8" fill="none"/>
+  <text x="846" y="126" class="m" font-size="10" letter-spacing="1.6" fill="#8B5CF6">04</text><text x="846" y="148" font-size="15" font-weight="700" fill="#F8FAFC">EXECUTE</text>
+  <text x="872" y="186" text-anchor="middle" class="m" font-size="11" fill="#94A3B8">APIs · scripts · UI</text></g>
+
+<g class="st" style="animation-delay:-1s"><rect x="1020" y="98" width="184" height="68" rx="12" fill="#10182A" stroke="#00E5FF" stroke-width="2"/>
+  <path d="M1050 132 l8 9 16 -18" stroke="#00E5FF" stroke-width="2.2" fill="none"/>
+  <text x="1086" y="126" class="m" font-size="10" letter-spacing="1.6" fill="#00E5FF">05</text><text x="1086" y="148" font-size="15" font-weight="700" fill="#F8FAFC">VERIFY</text>
+  <text x="1112" y="186" text-anchor="middle" class="m" font-size="11" fill="#94A3B8">assert · log · alert</text></g>
+
+<path class="w" style="animation-delay:-1s" d="M1112 166 v40 H152 v-34" stroke="#8B5CF6" stroke-opacity="0.55" fill="none"/>
+<text x="632" y="222" text-anchor="middle" class="m" font-size="11" letter-spacing="1.6" fill="#8B5CF6">FEEDBACK LOOP — FAILURES ROUTE BACK FOR RETRY OR ESCALATION</text>
+</svg>
