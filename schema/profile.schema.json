@@ -117,6 +117,8 @@
         "source": { "type": "string", "minLength": 1 },
         "public_repositories": { "type": "integer", "minimum": 0 },
         "stars_earned": { "type": "integer", "minimum": 0 },
+        "contributions_last_12_months": { "type": "integer", "minimum": 0 },
+        "contributions_source": { "type": "string", "minLength": 1 },
         "repositories_with_description": { "type": "integer", "minimum": 0 },
         "repositories_with_topics": { "type": "integer", "minimum": 0 },
         "member_since": { "type": "string", "format": "date" },

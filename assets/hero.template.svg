@@ -2,127 +2,110 @@
 <title>__TITLE__</title>
 <defs>
   <linearGradient id="bgSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="__MIDNIGHT__"/><stop offset="0.55" stop-color="#0B1120"/><stop offset="1" stop-color="__NAVY__"/></linearGradient>
-  <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="__WHITE__"/><stop offset="0.6" stop-color="#7FE9FF"/><stop offset="1" stop-color="__BLUE__"/></linearGradient>
+  <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="__WHITE__"/><stop offset="0.58" stop-color="#7FE9FF"/><stop offset="1" stop-color="__BLUE__"/></linearGradient>
   <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="__CYAN__"/><stop offset="0.5" stop-color="__PURPLE__"/><stop offset="1" stop-color="__BLUE__" stop-opacity="0"/></linearGradient>
-  <linearGradient id="fadeUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="__MIDNIGHT__" stop-opacity="0.95"/><stop offset="1" stop-color="__MIDNIGHT__" stop-opacity="0"/></linearGradient>
-  <linearGradient id="plateTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="__CYAN__" stop-opacity="0.22"/><stop offset="1" stop-color="__PURPLE__" stop-opacity="0.10"/></linearGradient>
-  <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="__CYAN__" stop-opacity="0.42"/><stop offset="0.45" stop-color="__BLUE__" stop-opacity="0.14"/><stop offset="1" stop-color="__BLUE__" stop-opacity="0"/></radialGradient>
-  <radialGradient id="topLight" cx="0.5" cy="0.1" r="0.75"><stop offset="0" stop-color="__PURPLE__" stop-opacity="0.20"/><stop offset="1" stop-color="__PURPLE__" stop-opacity="0"/></radialGradient>
-  <clipPath id="gridClip"><rect x="0" y="296" width="1280" height="124"/></clipPath>
+  <linearGradient id="cloudFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="__CYAN__" stop-opacity="0.30"/><stop offset="0.5" stop-color="__BLUE__" stop-opacity="0.16"/><stop offset="1" stop-color="__PURPLE__" stop-opacity="0.24"/></linearGradient>
+  <linearGradient id="cloudSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="__NAVY__"/><stop offset="1" stop-color="__MIDNIGHT__"/></linearGradient>
+  <linearGradient id="fadeUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="__MIDNIGHT__" stop-opacity="0.96"/><stop offset="1" stop-color="__MIDNIGHT__" stop-opacity="0"/></linearGradient>
+  <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="__CYAN__" stop-opacity="0.40"/><stop offset="0.42" stop-color="__BLUE__" stop-opacity="0.14"/><stop offset="1" stop-color="__BLUE__" stop-opacity="0"/></radialGradient>
+  <radialGradient id="topLight" cx="0.72" cy="0.08" r="0.72"><stop offset="0" stop-color="__PURPLE__" stop-opacity="0.22"/><stop offset="1" stop-color="__PURPLE__" stop-opacity="0"/></radialGradient>
+  <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="gridClip"><rect x="0" y="292" width="1280" height="128"/></clipPath>
   <style>
     text{font-family:__DISPLAY_FONT__}
     .mono{font-family:__MONO_FONT__}
-    @keyframes gridMove{from{transform:translateY(0)}to{transform:translateY(26px)}}
-    @keyframes twinkle{0%,100%{opacity:.12}50%{opacity:.95}}
-    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-    @keyframes pulse{0%,100%{opacity:.30}50%{opacity:1}}
-    @keyframes flow{to{stroke-dashoffset:-64}}
-    @keyframes breathe{0%,100%{opacity:.22}50%{opacity:.52}}
-    @keyframes scanline{0%{opacity:0;transform:translateY(0)}12%{opacity:.85}88%{opacity:.85}100%{opacity:0;transform:translateY(112px)}}
+    @keyframes gridMove{from{transform:translateY(0)}to{transform:translateY(28px)}}
+    @keyframes twinkle{0%,100%{opacity:.10}50%{opacity:.95}}
+    @keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+    @keyframes pulse{0%,100%{opacity:.28;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+    @keyframes flow{to{stroke-dashoffset:-72}}
+    @keyframes breathe{0%,100%{opacity:.20}50%{opacity:.50}}
+    @keyframes scan{0%{opacity:0;transform:translateY(0)}12%{opacity:.9}88%{opacity:.9}100%{opacity:0;transform:translateY(120px)}}
+    @keyframes coreFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes nodeGlow{0%,100%{opacity:.45}50%{opacity:1}}
 __TAGLINE_CSS__
-    .grid{animation:gridMove 2.6s linear infinite}
-    .tw{animation:twinkle 3.4s ease-in-out infinite}
-    .drift{animation:drift 7s ease-in-out infinite}
-    .pulse{animation:pulse 2.8s ease-in-out infinite}
-    .flow{stroke-dasharray:6 10;animation:flow 2.2s linear infinite}
-    .breathe{animation:breathe 5s ease-in-out infinite}
-    .scan{animation:scanline 4.5s ease-in-out infinite}
-    @media (prefers-reduced-motion: reduce){*{animation:none !important}.tag{opacity:0}.t1{opacity:1}}
+    .grid{animation:gridMove 2.8s linear infinite}
+    .tw{animation:twinkle 3.6s ease-in-out infinite}
+    .drift{animation:drift 7.5s ease-in-out infinite}
+    .pulse{animation:pulse 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .flow{stroke-dasharray:6 11;animation:flow 2.3s linear infinite}
+    .breathe{animation:breathe 5.5s ease-in-out infinite}
+    .scan{animation:scan 4.8s ease-in-out infinite}
+    .core{animation:coreFloat 9s ease-in-out infinite;transform-origin:930px 208px}
+    .ring{transform-box:fill-box;transform-origin:center;animation:orbit 16s linear infinite}
+    .ring.reverse{animation-direction:reverse;animation-duration:21s}
+    .node{animation:nodeGlow 3.2s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}.tag{opacity:0}.t1{opacity:1}.core,.drift{transform:none}.node{opacity:.85}}
   </style>
 </defs>
 <rect width="1280" height="420" fill="url(#bgSky)"/>
 <rect width="1280" height="420" fill="url(#topLight)"/>
 <g fill="__WHITE__">
-  <circle class="tw" cx="112" cy="46" r="1.4" style="animation-delay:-0.3s"/>
-  <circle class="tw" cx="228" cy="82" r="1" style="animation-delay:-1.9s"/>
-  <circle class="tw" cx="336" cy="38" r="1.6" style="animation-delay:-2.7s"/>
-  <circle class="tw" cx="470" cy="64" r="1" style="animation-delay:-0.9s"/>
-  <circle class="tw" cx="588" cy="30" r="1.3" style="animation-delay:-3.1s"/>
-  <circle class="tw" cx="702" cy="72" r="1" style="animation-delay:-1.4s"/>
-  <circle class="tw" cx="820" cy="40" r="1.5" style="animation-delay:-2.2s"/>
-  <circle class="tw" cx="958" cy="66" r="1" style="animation-delay:-0.6s"/>
-  <circle class="tw" cx="1072" cy="34" r="1.4" style="animation-delay:-3.4s"/>
-  <circle class="tw" cx="1186" cy="78" r="1.1" style="animation-delay:-1.1s"/>
-  <circle class="tw" cx="64" cy="140" r="1" style="animation-delay:-2.9s"/>
-  <circle class="tw" cx="1240" cy="150" r="1.2" style="animation-delay:-0.8s"/>
-  <circle class="tw" cx="760" cy="118" r="1" style="animation-delay:-3.7s"/>
-  <circle class="tw" cx="1010" cy="126" r="1.1" style="animation-delay:-2.4s"/>
+  <circle class="tw" cx="112" cy="46" r="1.4" style="animation-delay:-.3s"/><circle class="tw" cx="228" cy="82" r="1" style="animation-delay:-1.9s"/>
+  <circle class="tw" cx="336" cy="38" r="1.6" style="animation-delay:-2.7s"/><circle class="tw" cx="470" cy="64" r="1" style="animation-delay:-.9s"/>
+  <circle class="tw" cx="588" cy="30" r="1.3" style="animation-delay:-3.1s"/><circle class="tw" cx="702" cy="72" r="1" style="animation-delay:-1.4s"/>
+  <circle class="tw" cx="820" cy="40" r="1.5" style="animation-delay:-2.2s"/><circle class="tw" cx="958" cy="66" r="1" style="animation-delay:-.6s"/>
+  <circle class="tw" cx="1072" cy="34" r="1.4" style="animation-delay:-3.4s"/><circle class="tw" cx="1186" cy="78" r="1.1" style="animation-delay:-1.1s"/>
+  <circle class="tw" cx="64" cy="140" r="1" style="animation-delay:-2.9s"/><circle class="tw" cx="1240" cy="150" r="1.2" style="animation-delay:-.8s"/>
+  <circle class="tw" cx="760" cy="118" r="1" style="animation-delay:-3.7s"/><circle class="tw" cx="1010" cy="126" r="1.1" style="animation-delay:-2.4s"/>
 </g>
 <g clip-path="url(#gridClip)">
-  <g class="grid" stroke="__BLUE__" stroke-width="1" opacity="0.42">
-    <line x1="0" y1="274" x2="1280" y2="274"/><line x1="0" y1="300" x2="1280" y2="300"/>
-    <line x1="0" y1="326" x2="1280" y2="326"/><line x1="0" y1="352" x2="1280" y2="352"/>
-    <line x1="0" y1="378" x2="1280" y2="378"/><line x1="0" y1="404" x2="1280" y2="404"/>
-    <line x1="0" y1="430" x2="1280" y2="430"/><line x1="0" y1="456" x2="1280" y2="456"/>
+  <g class="grid" stroke="__BLUE__" stroke-width="1" opacity="0.40">
+    <line x1="0" y1="272" x2="1280" y2="272"/><line x1="0" y1="300" x2="1280" y2="300"/><line x1="0" y1="328" x2="1280" y2="328"/>
+    <line x1="0" y1="356" x2="1280" y2="356"/><line x1="0" y1="384" x2="1280" y2="384"/><line x1="0" y1="412" x2="1280" y2="412"/><line x1="0" y1="440" x2="1280" y2="440"/>
   </g>
-  <g stroke="__CYAN__" stroke-width="1" opacity="0.22">
-    <line x1="640" y1="296" x2="-820" y2="560"/><line x1="640" y1="296" x2="-500" y2="560"/>
-    <line x1="640" y1="296" x2="-220" y2="560"/><line x1="640" y1="296" x2="20" y2="560"/>
-    <line x1="640" y1="296" x2="200" y2="560"/><line x1="640" y1="296" x2="340" y2="560"/>
-    <line x1="640" y1="296" x2="450" y2="560"/><line x1="640" y1="296" x2="540" y2="560"/>
-    <line x1="640" y1="296" x2="640" y2="560"/><line x1="640" y1="296" x2="740" y2="560"/>
-    <line x1="640" y1="296" x2="830" y2="560"/><line x1="640" y1="296" x2="940" y2="560"/>
-    <line x1="640" y1="296" x2="1080" y2="560"/><line x1="640" y1="296" x2="1260" y2="560"/>
-    <line x1="640" y1="296" x2="1500" y2="560"/><line x1="640" y1="296" x2="1780" y2="560"/>
-    <line x1="640" y1="296" x2="2100" y2="560"/><line x1="640" y1="296" x2="2420" y2="560"/>
+  <g stroke="__CYAN__" stroke-width="1" opacity="0.20">
+    <line x1="640" y1="292" x2="-820" y2="560"/><line x1="640" y1="292" x2="-500" y2="560"/><line x1="640" y1="292" x2="-220" y2="560"/>
+    <line x1="640" y1="292" x2="20" y2="560"/><line x1="640" y1="292" x2="200" y2="560"/><line x1="640" y1="292" x2="340" y2="560"/>
+    <line x1="640" y1="292" x2="450" y2="560"/><line x1="640" y1="292" x2="540" y2="560"/><line x1="640" y1="292" x2="640" y2="560"/>
+    <line x1="640" y1="292" x2="740" y2="560"/><line x1="640" y1="292" x2="830" y2="560"/><line x1="640" y1="292" x2="940" y2="560"/>
+    <line x1="640" y1="292" x2="1080" y2="560"/><line x1="640" y1="292" x2="1260" y2="560"/><line x1="640" y1="292" x2="1500" y2="560"/>
+    <line x1="640" y1="292" x2="1780" y2="560"/><line x1="640" y1="292" x2="2100" y2="560"/><line x1="640" y1="292" x2="2420" y2="560"/>
   </g>
-  <rect x="0" y="296" width="1280" height="124" fill="url(#fadeUp)"/>
+  <rect x="0" y="292" width="1280" height="128" fill="url(#fadeUp)"/>
 </g>
-<g class="breathe"><ellipse cx="930" cy="212" rx="300" ry="190" fill="url(#coreGlow)"/></g>
-<g stroke="__PURPLE__" stroke-width="1" fill="none" opacity="0.5">
-  <polyline class="flow" points="640,296 700,296 736,262 736,214" style="animation-delay:-0.4s"/>
-  <polyline class="flow" points="1216,300 1150,300 1114,266 1114,224" style="animation-delay:-1.2s"/>
+<g class="breathe"><ellipse cx="930" cy="208" rx="304" ry="196" fill="url(#coreGlow)"/></g>
+<g fill="none" stroke-width="1.2">
+  <ellipse class="ring flow" cx="930" cy="208" rx="250" ry="92" stroke="__CYAN__" stroke-opacity="0.55" style="animation-delay:-.7s"/>
+  <ellipse class="ring reverse flow" cx="930" cy="208" rx="194" ry="146" stroke="__PURPLE__" stroke-opacity="0.48" style="animation-delay:-1.5s"/>
+  <ellipse class="ring flow" cx="930" cy="208" rx="224" ry="122" stroke="__BLUE__" stroke-opacity="0.32" style="animation-delay:-3.2s"/>
+</g>
+<g stroke="__PURPLE__" stroke-width="1" fill="none" opacity="0.55">
+  <polyline class="flow" points="640,292 700,292 736,258 736,214" style="animation-delay:-.4s"/>
+  <polyline class="flow" points="1216,296 1150,296 1114,262 1114,224" style="animation-delay:-1.2s"/>
   <polyline class="flow" points="1216,120 1140,120 1102,158 1102,182" style="animation-delay:-1.9s"/>
 </g>
 <g class="drift" style="animation-delay:-1.5s">
   <rect x="676" y="70" width="128" height="74" rx="8" fill="#0B1120" fill-opacity="0.92" stroke="__BLUE__" stroke-opacity="0.5"/>
   <rect x="676" y="70" width="128" height="17" rx="8" fill="__NAVY__"/>
   <circle cx="689" cy="78.5" r="2.4" fill="__PURPLE__"/><circle cx="698" cy="78.5" r="2.4" fill="__CYAN__"/><circle cx="707" cy="78.5" r="2.4" fill="__BLUE__"/>
-  <g stroke="__CYAN__" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round">
-    <line x1="688" y1="99" x2="726" y2="99"/><line x1="688" y1="109" x2="752" y2="109"/><line x1="688" y1="119" x2="712" y2="119"/>
-  </g>
+  <g stroke="__CYAN__" stroke-opacity="0.72" stroke-width="2.6" stroke-linecap="round"><line x1="688" y1="99" x2="726" y2="99"/><line x1="688" y1="109" x2="752" y2="109"/><line x1="688" y1="119" x2="712" y2="119"/></g>
   <g stroke="__PURPLE__" stroke-opacity="0.8" stroke-width="2.6" stroke-linecap="round"><line x1="734" y1="119" x2="764" y2="119"/></g>
 </g>
 <g class="drift" style="animation-delay:-4.2s">
   <rect x="1094" y="286" width="132" height="66" rx="8" fill="#0B1120" fill-opacity="0.92" stroke="__PURPLE__" stroke-opacity="0.5"/>
-  <g stroke="__CYAN__" stroke-opacity="0.7" stroke-width="2.6" stroke-linecap="round">
-    <line x1="1106" y1="304" x2="1150" y2="304"/><line x1="1106" y1="314" x2="1178" y2="314"/><line x1="1106" y1="324" x2="1136" y2="324"/>
-  </g>
+  <g stroke="__CYAN__" stroke-opacity="0.7" stroke-width="2.6" stroke-linecap="round"><line x1="1106" y1="304" x2="1150" y2="304"/><line x1="1106" y1="314" x2="1178" y2="314"/><line x1="1106" y1="324" x2="1136" y2="324"/></g>
   <g stroke="__PURPLE__" stroke-opacity="0.85" stroke-width="2.6" stroke-linecap="round"><line x1="1146" y1="324" x2="1214" y2="324"/></g>
 </g>
-<g fill="none" stroke="__BLUE__" stroke-opacity="0.55"><ellipse cx="930" cy="212" rx="248" ry="104" class="flow" style="animation-delay:-0.7s"/></g>
-<g fill="none" stroke="__PURPLE__" stroke-opacity="0.4"><ellipse cx="930" cy="212" rx="186" ry="150" class="flow" style="animation-delay:-1.5s"/></g>
-<g>
-  <polygon points="930,132 1046,190 930,248 814,190" fill="url(#plateTop)" stroke="__CYAN__" stroke-opacity="0.85" stroke-width="1.4"/>
-  <polygon points="930,180 1046,238 930,296 814,238" fill="#0B1120" fill-opacity="0.85" stroke="__BLUE__" stroke-opacity="0.7" stroke-width="1.2"/>
-  <polygon points="930,228 1046,286 930,344 814,286" fill="__MIDNIGHT__" fill-opacity="0.9" stroke="__PURPLE__" stroke-opacity="0.55" stroke-width="1.2"/>
-  <g stroke="__CYAN__" stroke-opacity="0.5" stroke-width="1">
-    <line x1="814" y1="190" x2="814" y2="286"/><line x1="1046" y1="190" x2="1046" y2="286"/><line x1="930" y1="248" x2="930" y2="344"/>
+<g class="core">
+  <path d="M866 178 a34 34 0 0 1 62 -18 a30 30 0 0 1 50 22 a26 26 0 0 1 -12 47 h-100 a27 27 0 0 1 0 -51 z" transform="translate(0 18)" fill="url(#cloudSide)" stroke="__PURPLE__" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M866 174 a34 34 0 0 1 62 -18 a30 30 0 0 1 50 22 a26 26 0 0 1 -12 47 h-100 a27 27 0 0 1 0 -51 z" fill="url(#cloudFront)" stroke="__CYAN__" stroke-opacity="0.9" stroke-width="1.6" filter="url(#softGlow)"/>
+  <g stroke="__CYAN__" stroke-opacity="0.55" stroke-width="1.2" fill="none">
+    <path d="M886 198 h30 l14 -14 h34 l14 14 h30"/><path d="M916 184 v34 h58 v-34"/><path d="M930 218 v18 h30 v-18"/>
+    <circle cx="916" cy="184" r="3"/><circle cx="974" cy="184" r="3"/><circle cx="930" cy="236" r="3"/>
   </g>
-  <line class="scan" x1="838" y1="188" x2="1022" y2="188" stroke="__CYAN__" stroke-width="1.6" stroke-opacity="0.9"/>
-  <polyline points="860,214 890,197 930,214 970,197 1000,214" stroke="__CYAN__" stroke-width="1.2" stroke-opacity="0.65" fill="none"/>
-  <circle class="pulse" cx="930" cy="132" r="4.6" fill="__CYAN__"/>
-  <circle class="pulse" style="animation-delay:-1s" cx="814" cy="190" r="3.6" fill="__BLUE__"/>
-  <circle class="pulse" style="animation-delay:-1.9s" cx="1046" cy="190" r="3.6" fill="__PURPLE__"/>
-  <circle class="pulse" style="animation-delay:-0.5s" cx="930" cy="248" r="3.4" fill="__CYAN__"/>
-  <circle class="pulse" style="animation-delay:-2.3s" cx="814" cy="286" r="3.4" fill="__BLUE__"/>
-  <circle class="pulse" style="animation-delay:-1.5s" cx="1046" cy="286" r="3.4" fill="__CYAN__"/>
+  <rect class="scan" x="878" y="174" width="104" height="2" fill="__CYAN__" opacity="0.8"/>
+  <g class="node"><circle cx="866" cy="174" r="4" fill="__CYAN__"/><circle cx="978" cy="178" r="4" fill="__PURPLE__"/><circle cx="930" cy="236" r="4" fill="__BLUE__"/></g>
 </g>
-<path d="M902 92 a16 16 0 0 1 31 -4 a13 13 0 0 1 20 12 a11 11 0 0 1 -9 13 h-42 a11 11 0 0 1 0 -21 z" fill="__PURPLE__" fill-opacity="0.16" stroke="__CYAN__" stroke-width="1.3" stroke-opacity="0.8" class="drift" style="animation-delay:-2.6s"/>
-<g fill="__CYAN__">
-  <circle class="drift" cx="704" cy="196" r="3" style="animation-delay:-3.2s"/>
-  <circle class="drift" cx="1160" cy="196" r="3" style="animation-delay:-1.1s"/>
-  <circle class="drift" cx="754" cy="330" r="2.6" style="animation-delay:-5.1s"/>
-  <circle class="drift" cx="1120" cy="318" r="2.6" style="animation-delay:-2.2s"/>
-  <circle class="drift" cx="880" cy="88" r="2.4" style="animation-delay:-4.4s"/>
-  <circle class="drift" cx="988" cy="366" r="2.4" style="animation-delay:-6.2s"/>
-</g>
+<g class="node" style="animation-delay:-1s"><rect x="736" y="196" width="26" height="26" rx="5" fill="#0B1120" stroke="__CYAN__" stroke-opacity="0.7"/><path d="M742 210 h14 M749 203 v14" stroke="__CYAN__" stroke-width="1.4"/></g>
+<g class="node" style="animation-delay:-2s"><rect x="1102" y="182" width="26" height="26" rx="5" fill="#0B1120" stroke="__PURPLE__" stroke-opacity="0.7"/><path d="M1108 189 h14 M1108 195 h10 M1108 201 h14" stroke="__PURPLE__" stroke-width="1.4"/></g>
+<g class="node" style="animation-delay:-.5s"><rect x="754" y="318" width="26" height="26" rx="5" fill="#0B1120" stroke="__BLUE__" stroke-opacity="0.7"/><path d="M760 325 h14 M760 331 h9 M760 337 h14" stroke="__BLUE__" stroke-width="1.4"/></g>
+<g class="node" style="animation-delay:-1.7s"><rect x="1120" y="318" width="26" height="26" rx="5" fill="#0B1120" stroke="__CYAN__" stroke-opacity="0.7"/><path d="M1126 325 h14 M1126 331 h9 M1126 337 h14" stroke="__CYAN__" stroke-width="1.4"/></g>
+<g fill="__CYAN__"><circle class="drift" cx="704" cy="196" r="3" style="animation-delay:-3.2s"/><circle class="drift" cx="1160" cy="196" r="3" style="animation-delay:-1.1s"/><circle class="drift" cx="880" cy="88" r="2.4" style="animation-delay:-4.4s"/><circle class="drift" cx="988" cy="366" r="2.4" style="animation-delay:-6.2s"/></g>
 <g opacity="0.9">
   <rect x="40" y="40" width="1200" height="340" rx="18" fill="none" stroke="__BLUE__" stroke-opacity="0.18" stroke-dasharray="3 9"/>
-  <g stroke="__CYAN__" stroke-width="1.6" fill="none">
-    <path d="M40 76 V58 a18 18 0 0 1 18 -18 h22"/><path d="M1240 76 V58 a18 18 0 0 0 -18 -18 h-22"/>
-    <path d="M40 344 V362 a18 18 0 0 0 18 18 h22"/><path d="M1240 344 V362 a18 18 0 0 1 -18 18 h-22"/>
-  </g>
+  <g stroke="__CYAN__" stroke-width="1.6" fill="none"><path d="M40 76 V58 a18 18 0 0 1 18 -18 h22"/><path d="M1240 76 V58 a18 18 0 0 0 -18 -18 h-22"/><path d="M40 344 V362 a18 18 0 0 0 18 18 h22"/><path d="M1240 344 V362 a18 18 0 0 1 -18 18 h-22"/></g>
 </g>
 <g>
   <rect x="64" y="80" width="6" height="26" fill="__CYAN__"/>
@@ -132,14 +115,12 @@ __TAGLINE_CSS__
   <text x="88" y="192" font-size="14" font-weight="600" letter-spacing="2.4" fill="__MUTED__">__ROLE_1__<tspan fill="__PURPLE__">  ·  </tspan>__ROLE_2__</text>
   <text x="88" y="218" font-size="14" font-weight="600" letter-spacing="2.4" fill="__MUTED__">__ROLE_3__</text>
   <text x="88" y="262" class="mono" font-size="12" letter-spacing="3" fill="__BLUE__">&#9656; SPECIALIZATION</text>
-  <g font-size="25" font-weight="700" fill="__WHITE__">
-__TAGLINE_SPANS__
-  </g>
+  <g font-size="25" font-weight="700" fill="__WHITE__">__TAGLINE_SPANS__</g>
   <g>
     <rect x="88" y="318" width="214" height="34" rx="17" fill="__NAVY__" stroke="__CYAN__" stroke-opacity="0.45"/>
-    <circle cx="110" cy="335" r="4.5" fill="none" stroke="__CYAN__" stroke-width="1.5"/>
-    <circle class="pulse" cx="110" cy="335" r="1.8" fill="__CYAN__"/>
+    <circle cx="110" cy="335" r="4.5" fill="none" stroke="__CYAN__" stroke-width="1.5"/><circle class="pulse" cx="110" cy="335" r="1.8" fill="__CYAN__"/>
     <text x="126" y="340" class="mono" font-size="13" letter-spacing="2.2" fill="__WHITE__">__LOCATION__</text>
   </g>
 </g>
+<text x="930" y="390" text-anchor="middle" class="mono" font-size="10" letter-spacing="2.4" fill="__MUTED__">3D CLOUD CORE · LIVE INFRASTRUCTURE TOPOLOGY</text>
 </svg>

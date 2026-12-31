@@ -2,8 +2,8 @@
   "$schema": "./schema/profile.schema.json",
   "meta": {
     "system": "SKMusyoka Profile Forge",
-    "version": "1.1.0",
-    "description": "Single source of truth for the GitHub profile identity. Edit this file, then run the profile-assets workflow to regenerate assets/hero.svg and validate the README references.",
+    "version": "1.2.0",
+    "description": "Single source of truth for the GitHub profile identity. Edit this file, then run the profile-assets workflow to regenerate and validate the local SVG identity system.",
     "updated": "2026-12-31"
   },
   "identity": {
@@ -78,10 +78,12 @@
     "source": "GitHub REST API /users/samsonmusyoka and /search/repositories",
     "public_repositories": 47,
     "stars_earned": 4,
+    "contributions_last_12_months": 117,
+    "contributions_source": "GitHub GraphQL contributionsCollection",
     "repositories_with_description": 8,
     "repositories_with_topics": 4,
     "member_since": "2024-09-07",
-    "primary_languages_ranked": ["PHP", "PowerShell", "C#", "TypeScript", "Astro", "HTML", "Python"],
+    "primary_languages_ranked": ["PHP", "C#", "TypeScript", "Python", "PowerShell"],
     "notes": "47 includes the samsonmusyoka/samsonmusyoka profile repository created on 2026-12-31; there were 46 before it. Counts are point-in-time."
   },
   "integrity_rules": [

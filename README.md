@@ -1,7 +1,7 @@
 <!--
   SKMusyoka · Samson Musyoka — GitHub profile identity
   ─────────────────────────────────────────────────────────────────────────
-  Every graphic below is a self-contained SVG committed in /assets.
+  Every required graphic is a self-contained SVG committed in /assets.
   No external image hosts, no build step, no JavaScript required by GitHub.
   Source of truth for identity/metrics: profile.config.json
   Regenerate: .github/workflows/profile-assets.yml  ·  scripts/build_assets.py
@@ -9,7 +9,7 @@
 
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="Samson Musyoka, known as SKMusyoka — Cloud Engineer, Automation Engineer and ICT Automation Specialist based in Nairobi, Kenya. Animated banner showing an isometric cloud infrastructure core with orbiting nodes, a perspective grid and a rotating engineering tagline." />
+<img src="assets/hero.svg" width="100%" alt="Samson Musyoka, known as SKMusyoka — Cloud Engineer, Automation Engineer and ICT Automation Specialist based in Nairobi, Kenya. Animated 3D-inspired cloud infrastructure core with orbiting network nodes, flowing data paths, a perspective grid and a rotating engineering tagline." />
 
 </div>
 
@@ -22,8 +22,8 @@
 I build systems that run themselves. My work sits where infrastructure meets
 automation: cloud and self-hosted platforms, scripted operations, network and ICT
 workflows, and full-stack applications that turn manual processes into repeatable,
-observable pipelines. Everything in this profile is drawn from repositories I have
-actually shipped — no placeholder stacks, no claimed certifications, no invented demos.
+observable pipelines. The work below reflects my confirmed engineering experience and
+repositories I have actually shipped — no invented demos or fabricated achievements.
 
 | | |
 |:--|:--|
@@ -80,7 +80,7 @@ monitoring, reporting and service automation for real environments.
 <img src="assets/stack.svg" width="100%" alt="SKMusyoka technology stack grouped by discipline: C sharp, .NET 8, WPF, PowerShell and n8n for automation; AWS, Linux, networking and CI/CD for cloud; PHP 8, MySQL, Python and REST APIs for backend; TypeScript, React, Astro and Tailwind for frontend; LLM agents, OCR, RAG and Vosk for applied AI; JSON-LD, semantic HTML, PWA and accessibility for quality and SEO." />
 </div>
 
-Every item below appears in code I have published on this account.
+The stack below reflects my confirmed engineering experience and published work.
 
 | Discipline | Technologies |
 |:--|:--|
@@ -120,11 +120,11 @@ branding meet.
 polished glass UI. A complete data-modelled system rather than a demo page.
 `PHP 8` `MySQL 8` `REST API` `Dashboard`
 
-### 4. [ScreenAgent-Offline-Copilot](https://github.com/samsonmusyoka/ScreenAgent-Offline-Copilot) — offline-first intelligence
-Meeting and interview copilot that runs locally: overlay interface, **grounded RAG**, OCR,
-career tooling and a safety-first auto-type design. Proves I can build when there is no cloud
-dependency to lean on.
-`C#` `WPF` `Offline-first` `RAG`
+### 4. [PhantomMotion](https://github.com/samsonmusyoka/PhantomMotion) — precision Windows automation
+A zero-dependency PowerShell utility using **Bézier cursor motion**, Win32 APIs and
+`SetThreadExecutionState` to keep Windows awake. Small, focused and auditable — automation
+at the operating-system level without an installer.
+`PowerShell` `Win32` `Automation` `Zero dependencies`
 
 ### 5. [the-big-picture](https://github.com/samsonmusyoka/the-big-picture) — framework-free full-stack build
 Cinematic, SEO-first documentary platform on **PHP 8 + MySQL** with a role-based admin CMS,
@@ -162,29 +162,19 @@ are part of the pipeline rather than an afterthought.
 ## GitHub Analytics
 
 <div align="center">
-<img src="assets/stats.svg" width="100%" alt="Verified GitHub dashboard for SKMusyoka as at 31 December 2026: 47 public repositories, 4 stars earned, 6 flagship projects, member since September 2024, based in Nairobi Kenya, with PHP, PowerShell and C sharp as the primary languages." />
+<img src="assets/stats.svg" width="100%" alt="Verified GitHub dashboard for SKMusyoka as at 31 December 2026: 47 public repositories, 4 stars earned, 6 flagship projects, member since September 2024, based in Nairobi Kenya, with PHP, C sharp, TypeScript, Python and PowerShell as the primary languages by repository bytes." />
 </div>
 
-The panel above is generated from **verified GitHub API values** and committed locally, so it
-never silently disappears. The live panels below are optional and rendered by third-party
-services; if they are ever rate-limited the section still reads correctly.
-
-<table>
-<tr>
-<td width="50%">
-<img src="https://github-readme-stats.vercel.app/api?username=samsonmusyoka&count_private=false&show_icons=true&hide_border=true&bg_color=10182A&title_color=00E5FF&icon_color=00A7D1&text_color=F8FAFC&hide=issues,prs,contribs" alt="GitHub statistics for Samson Musyoka: repositories, stars and pull requests across the samsonmusyoka account" />
-</td>
-<td width="50%">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=samsonmusyoka&layout=compact&hide_border=true&bg_color=10182A&title_color=00E5FF&text_color=F8FAFC" alt="Most used programming languages on the Samson Musyoka GitHub account, led by PHP, PowerShell and C sharp" />
-</td>
-</tr>
-</table>
+The panel above is generated from **verified GitHub API values** and committed locally.
+It has no third-party dependency, so it cannot disappear because a statistics service is
+rate-limited or offline.
 
 <details>
 <summary><b>Contribution activity &amp; how these numbers are sourced</b></summary>
 
 - Public repository count, star counts, languages and dates come from the GitHub REST API
   (`/users/samsonmusyoka`, `/search/repositories`) and were recorded on **31 December 2026**.
+- The 12-month contribution total comes from the GitHub GraphQL `contributionsCollection`.
 - Flagship selection is a documented editorial judgement (see `docs/AUDIT.md`), not a metric.
 - Streaks, achievement trophies and commit totals are deliberately **not** shown, because
   I have not verified them against a reliable source. I would rather leave a panel out than
@@ -214,22 +204,8 @@ Systems Integration · Software Development · Edge & Offline-First Systems
 
 ## Let's Build Something That Runs Itself
 
-<table>
-<tr>
-<td align="center" width="25%">
-<a href="https://skmusyoka.in/"><img src="https://img.shields.io/badge/Portfolio-skmusyoka.in-00A7D1?style=for-the-badge&logo=googlechrome&logoColor=F8FAFC" alt="Samson Musyoka portfolio website skmusyoka.in" /></a>
-</td>
-<td align="center" width="25%">
-<a href="https://x.com/skmusyoka_"><img src="https://img.shields.io/badge/X-@skmusyoka__-8B5CF6?style=for-the-badge&logo=x&logoColor=F8FAFC" alt="Samson Musyoka on X, handle skmusyoka_" /></a>
-</td>
-<td align="center" width="25%">
-<a href="https://github.com/samsonmusyoka?tab=repositories"><img src="https://img.shields.io/badge/Repositories-47%20Public-10182A?style=for-the-badge&logo=github&logoColor=00E5FF" alt="47 public GitHub repositories by Samson Musyoka" /></a>
-</td>
-<td align="center" width="25%">
-<a href="https://github.com/samsonmusyoka/samsonmusyoka"><img src="https://img.shields.io/badge/Location-Nairobi%2C%20Kenya-00E5FF?style=for-the-badge&logo=openstreetmap&logoColor=080B14" alt="Samson Musyoka is a cloud and automation engineer based in Nairobi, Kenya" /></a>
-</td>
-</tr>
-</table>
+**[Portfolio](https://skmusyoka.in/)** · **[X / Twitter](https://x.com/skmusyoka_)** ·
+**[GitHub repositories](https://github.com/samsonmusyoka?tab=repositories)** · **Nairobi, Kenya**
 
 <div align="center">
 

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -71,6 +72,39 @@ def tagline_spans(taglines: list[str]) -> str:
         f'    <text class="tag t{i}" x="88" y="296">{xml_escape(label)}</text>'
         for i, label in enumerate(taglines, start=1)
     )
+
+
+def validate_config(config: dict) -> list[str]:
+    """Validate the configuration without adding a third-party schema dependency."""
+    problems: list[str] = []
+    required = {"identity", "theme", "tagline_rotation", "specializations", "verified_metrics"}
+    missing = sorted(required - config.keys())
+    if missing:
+        problems.append(f"profile.config.json is missing: {', '.join(missing)}")
+
+    identity = config.get("identity", {})
+    for key in ("legal_name", "brand", "github_login", "display_name_upper", "location", "roles"):
+        if not identity.get(key):
+            problems.append(f"identity.{key} is required")
+    if len(identity.get("roles", [])) < 3:
+        problems.append("identity.roles needs at least three entries")
+
+    palette = config.get("theme", {}).get("palette", {})
+    for key in ("midnight", "navy", "electric_blue", "cyan", "purple", "white", "muted"):
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", str(palette.get(key, ""))):
+            problems.append(f"theme.palette.{key} must be a six-digit hex colour")
+
+    taglines = config.get("tagline_rotation", [])
+    if not 1 <= len(taglines) <= 8:
+        problems.append("tagline_rotation must contain between one and eight entries")
+    if any(not isinstance(item, str) or not item.strip() for item in taglines):
+        problems.append("tagline_rotation entries must be non-empty strings")
+
+    metrics = config.get("verified_metrics", {})
+    for key in ("as_of", "source", "public_repositories", "stars_earned", "member_since"):
+        if key not in metrics:
+            problems.append(f"verified_metrics.{key} is required")
+    return problems
 
 
 def build_hero(config: dict, template: str) -> str:
@@ -140,6 +174,10 @@ def validate() -> list[str]:
     """
     problems: list[str] = []
 
+    markdown = README_PATH.read_text(encoding="utf-8")
+    if re.search(r'src=["\']https?://', markdown):
+        problems.append("README contains an external image dependency; commit required images locally")
+
     for reference in readme_asset_references():
         path = ROOT / reference
         if not path.exists():
@@ -179,13 +217,27 @@ def main() -> int:
         print(f"::error::could not read profile.config.json: {error}", file=sys.stderr)
         return 1
 
+    problems = validate_config(config)
+    if problems:
+        for problem in problems:
+            print(f"::error::{problem}", file=sys.stderr)
+        return 1
+
     if args.check:
-        problems = validate()
+        try:
+            template = TEMPLATE_PATH.read_text(encoding="utf-8")
+            expected = build_hero(config, template)
+        except (OSError, ValueError) as error:
+            print(f"::error::could not build hero for staleness check: {error}", file=sys.stderr)
+            return 1
+        if HERO_PATH.read_text(encoding="utf-8") != expected:
+            problems.append("assets/hero.svg is stale; run scripts/build_assets.py")
+        problems.extend(validate())
         if problems:
             for problem in problems:
                 print(f"::error::{problem}", file=sys.stderr)
             return 1
-        print("OK: config valid, assets well-formed, README references intact.")
+        print("OK: config valid, hero current, assets well-formed, README references intact.")
         return 0
 
     try:
