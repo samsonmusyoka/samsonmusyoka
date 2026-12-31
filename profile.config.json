@@ -2,8 +2,8 @@
   "$schema": "./schema/profile.schema.json",
   "meta": {
     "system": "SKMusyoka Profile Forge",
-    "version": "1.0.0",
-    "description": "Single source of truth for the GitHub profile identity. Edit this file, then run the profile-assets workflow to regenerate SVG assets and validate README references.",
+    "version": "1.1.0",
+    "description": "Single source of truth for the GitHub profile identity. Edit this file, then run the profile-assets workflow to regenerate assets/hero.svg and validate the README references.",
     "updated": "2026-12-31"
   },
   "identity": {
@@ -76,17 +76,19 @@
   "verified_metrics": {
     "as_of": "2026-12-31",
     "source": "GitHub REST API /users/samsonmusyoka and /search/repositories",
-    "public_repositories": 46,
+    "public_repositories": 47,
     "stars_earned": 4,
-    "repositories_with_description": 7,
+    "repositories_with_description": 8,
     "repositories_with_topics": 4,
     "member_since": "2024-09-07",
-    "primary_languages_ranked": ["PHP", "PowerShell", "C#", "TypeScript", "Astro", "HTML", "Python"]
+    "primary_languages_ranked": ["PHP", "PowerShell", "C#", "TypeScript", "Astro", "HTML", "Python"],
+    "notes": "47 includes the samsonmusyoka/samsonmusyoka profile repository created on 2026-12-31; there were 46 before it. Counts are point-in-time."
   },
   "integrity_rules": [
     "Do not fabricate stars, streaks, commits, trophies, certifications or employment history.",
     "Do not list a technology unless it appears in published code on this account.",
     "Omit unverified third-party statistics rather than guessing.",
-    "Private repository counts and private repository contents must never be published."
+    "Private repository counts and private repository contents must never be published.",
+    "assets/hero.svg is generated: change profile.config.json, never the generated file."
   ]
 }
