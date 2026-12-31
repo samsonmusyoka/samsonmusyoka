@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="SKMusyoka technology stack: C sharp, .NET, PowerShell and n8n for automation; AWS, Linux and networking for cloud; PHP 8, MySQL and Python for backend; TypeScript, React, Astro and Tailwind for frontend; LLM agents, OCR, RAG and Vosk for applied AI; JSON-LD, semantic HTML, PWA and accessibility for quality and SEO">
+<title>SKMusyoka — verified technology stack</title>
+<defs>
+  <linearGradient id="sBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080B14"/><stop offset="1" stop-color="#10182A"/></linearGradient>
+  <linearGradient id="sBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00E5FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+  <style>
+    text{font-family:'Segoe UI',system-ui,Helvetica,Arial,sans-serif}
+    .m{font-family:'JetBrains Mono',Consolas,monospace}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes shimmer{0%,100%{opacity:.55}50%{opacity:1}}
+    .chip{animation:rise .8s ease-out both}
+    .beam{animation:shimmer 4s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}.chip{opacity:1}}
+  </style>
+</defs>
+<rect width="1280" height="300" rx="16" fill="url(#sBg)"/>
+<rect x="0" y="0" width="1280" height="3" fill="url(#sBar)" opacity="0.85"/>
+<text x="40" y="48" font-size="22" font-weight="800" letter-spacing="2.6" fill="#F8FAFC">TECHNOLOGY STACK</text>
+<text x="40" y="72" class="m" font-size="12" letter-spacing="1.8" fill="#94A3B8">every layer below is evidenced by published repositories on this account</text>
+
+<g class="chip" style="animation-delay:.05s"><text x="40" y="112" class="m" font-size="11" letter-spacing="2" fill="#00E5FF">AUTOMATION &amp; AGENTS</text>
+  <g fill="#10182A" stroke="#00A7D1" stroke-opacity="0.45"><rect x="40" y="122" width="60" height="28" rx="7"/><rect x="108" y="122" width="66" height="28" rx="7"/><rect x="182" y="122" width="48" height="28" rx="7"/><rect x="238" y="122" width="86" height="28" rx="7"/><rect x="332" y="122" width="70" height="28" rx="7"/></g>
+  <g font-size="13" fill="#F8FAFC"><text x="70" y="141" text-anchor="middle">C#</text><text x="141" y="141" text-anchor="middle">.NET 8</text><text x="206" y="141" text-anchor="middle">WPF</text><text x="281" y="141" text-anchor="middle">PowerShell</text><text x="367" y="141" text-anchor="middle">n8n</text></g>
+</g>
+
+<g class="chip" style="animation-delay:.15s"><text x="40" y="184" class="m" font-size="11" letter-spacing="2" fill="#8B5CF6">CLOUD &amp; INFRASTRUCTURE</text>
+  <g fill="#10182A" stroke="#8B5CF6" stroke-opacity="0.45"><rect x="40" y="194" width="58" height="28" rx="7"/><rect x="106" y="194" width="66" height="28" rx="7"/><rect x="180" y="194" width="90" height="28" rx="7"/><rect x="278" y="194" width="94" height="28" rx="7"/></g>
+  <g font-size="13" fill="#F8FAFC"><text x="69" y="213" text-anchor="middle">AWS</text><text x="139" y="213" text-anchor="middle">Linux</text><text x="225" y="213" text-anchor="middle">Networking</text><text x="325" y="213" text-anchor="middle">CI / CD</text></g>
+</g>
+
+<g class="chip" style="animation-delay:.25s"><text x="480" y="112" class="m" font-size="11" letter-spacing="2" fill="#00E5FF">BACKEND &amp; DATA</text>
+  <g fill="#10182A" stroke="#00A7D1" stroke-opacity="0.45"><rect x="480" y="122" width="58" height="28" rx="7"/><rect x="546" y="122" width="62" height="28" rx="7"/><rect x="616" y="122" width="56" height="28" rx="7"/><rect x="680" y="122" width="90" height="28" rx="7"/></g>
+  <g font-size="13" fill="#F8FAFC"><text x="509" y="141" text-anchor="middle">PHP 8</text><text x="577" y="141" text-anchor="middle">MySQL</text><text x="644" y="141" text-anchor="middle">Python</text><text x="725" y="141" text-anchor="middle">REST / API</text></g>
+</g>
+
+<g class="chip" style="animation-delay:.35s"><text x="480" y="184" class="m" font-size="11" letter-spacing="2" fill="#8B5CF6">FRONTEND &amp; INTERFACES</text>
+  <g fill="#10182A" stroke="#8B5CF6" stroke-opacity="0.45"><rect x="480" y="194" width="92" height="28" rx="7"/><rect x="580" y="194" width="66" height="28" rx="7"/><rect x="654" y="194" width="60" height="28" rx="7"/><rect x="722" y="194" width="86" height="28" rx="7"/></g>
+  <g font-size="13" fill="#F8FAFC"><text x="526" y="213" text-anchor="middle">TypeScript</text><text x="613" y="213" text-anchor="middle">React</text><text x="684" y="213" text-anchor="middle">Astro</text><text x="765" y="213" text-anchor="middle">Tailwind</text></g>
+</g>
+
+<g class="chip" style="animation-delay:.45s"><text x="852" y="112" class="m" font-size="11" letter-spacing="2" fill="#00E5FF">APPLIED AI</text>
+  <g fill="#10182A" stroke="#00A7D1" stroke-opacity="0.45"><rect x="852" y="122" width="98" height="28" rx="7"/><rect x="958" y="122" width="58" height="28" rx="7"/><rect x="1024" y="122" width="66" height="28" rx="7"/><rect x="1098" y="122" width="80" height="28" rx="7"/></g>
+  <g font-size="13" fill="#F8FAFC"><text x="901" y="141" text-anchor="middle">LLM agents</text><text x="987" y="141" text-anchor="middle">OCR</text><text x="1057" y="141" text-anchor="middle">RAG</text><text x="1138" y="141" text-anchor="middle">Vosk STT</text></g>
+</g>
+
+<g class="chip" style="animation-delay:.55s"><text x="852" y="184" class="m" font-size="11" letter-spacing="2" fill="#8B5CF6">QUALITY &amp; SEO</text>
+  <g fill="#10182A" stroke="#8B5CF6" stroke-opacity="0.45"><rect x="852" y="194" width="74" height="28" rx="7"/><rect x="934" y="194" width="104" height="28" rx="7"/><rect x="1046" y="194" width="72" height="28" rx="7"/><rect x="1126" y="194" width="76" height="28" rx="7"/></g>
+  <g font-size="13" fill="#F8FAFC"><text x="889" y="213" text-anchor="middle">JSON-LD</text><text x="986" y="213" text-anchor="middle">Semantic HTML</text><text x="1082" y="213" text-anchor="middle">PWA</text><text x="1164" y="213" text-anchor="middle">A11y</text></g>
+</g>
+
+<line x1="40" y1="248" x2="1240" y2="248" stroke="#10182A" stroke-width="1"/>
+<text x="40" y="274" class="m" font-size="12" fill="#94A3B8">PRIMARY LANGUAGE MIX</text>
+<g class="beam"><rect x="300" y="264" width="300" height="8" rx="4" fill="#00A7D1"/><rect x="606" y="264" width="180" height="8" rx="4" fill="#00E5FF"/><rect x="792" y="264" width="120" height="8" rx="4" fill="#8B5CF6"/><rect x="918" y="264" width="90" height="8" rx="4" fill="#F8FAFC" opacity="0.45"/></g>
+<g class="m" font-size="11" fill="#94A3B8"><text x="300" y="288">PHP</text><text x="606" y="288">PowerShell</text><text x="792" y="288">C#</text><text x="918" y="288">TS / other</text></g>
+</svg>

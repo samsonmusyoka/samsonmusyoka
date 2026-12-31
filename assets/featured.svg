@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="Three flagship SKMusyoka cloud and automation projects: skmusyoka-portfolio, ScreenAgent and verdant-farm-os">
+<title>SKMusyoka — flagship cloud and automation projects</title>
+<defs>
+  <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080B14"/><stop offset="1" stop-color="#10182A"/></linearGradient>
+  <linearGradient id="cardA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00A7D1" stop-opacity="0.16"/><stop offset="1" stop-color="#00A7D1" stop-opacity="0"/></linearGradient>
+  <linearGradient id="cardB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00E5FF" stop-opacity="0.16"/><stop offset="1" stop-color="#00E5FF" stop-opacity="0"/></linearGradient>
+  <linearGradient id="cardC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity="0.18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient>
+  <style>
+    text{font-family:'Segoe UI',system-ui,Helvetica,Arial,sans-serif}
+    .m{font-family:'JetBrains Mono',Consolas,monospace}
+    @keyframes lift{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes dash{to{stroke-dashoffset:-40}}
+    .card{animation:lift 1s ease-out both}
+    .link{stroke-dasharray:4 8;animation:dash 3s linear infinite}
+    @media (prefers-reduced-motion: reduce){*{animation:none !important}.card{opacity:1}}
+  </style>
+</defs>
+<rect width="1280" height="340" rx="16" fill="url(#fBg)"/>
+<text x="40" y="46" font-size="22" font-weight="800" letter-spacing="2.6" fill="#F8FAFC">FLAGSHIP ENGINEERING</text>
+<text x="40" y="70" class="m" font-size="12" letter-spacing="1.6" fill="#94A3B8">three strongest cloud and automation builds · selected for architecture and scope, not stars</text>
+
+<g class="card" style="animation-delay:.1s"><rect x="40" y="92" width="390" height="228" rx="14" fill="url(#cardA)" stroke="#00A7D1" stroke-opacity="0.5"/>
+  <text x="64" y="126" class="m" font-size="11" letter-spacing="2" fill="#00E5FF">01 · CLOUD / SEO / 3D</text>
+  <text x="64" y="158" font-size="20" font-weight="700" fill="#F8FAFC">skmusyoka-portfolio</text>
+  <text x="64" y="186" font-size="13" fill="#94A3B8">React Three Fiber particle-cloud hero,</text>
+  <text x="64" y="206" font-size="13" fill="#94A3B8">Framer Motion, Tailwind, JSON-LD Person</text>
+  <text x="64" y="226" font-size="13" fill="#94A3B8">schema and a PHP 8 backend in root.</text>
+  <path class="link" d="M64 256 h150" stroke="#00E5FF" stroke-opacity="0.6" fill="none"/>
+  <text x="64" y="288" class="m" font-size="11" fill="#00A7D1">React · R3F · PHP 8 · SEO · AWS</text>
+  <circle cx="396" cy="122" r="16" fill="none" stroke="#00E5FF" stroke-opacity="0.5"/><circle cx="396" cy="122" r="6" fill="#00E5FF" opacity="0.8"/>
+</g>
+
+<g class="card" style="animation-delay:.28s"><rect x="446" y="92" width="390" height="228" rx="14" fill="url(#cardB)" stroke="#00E5FF" stroke-opacity="0.5"/>
+  <text x="470" y="126" class="m" font-size="11" letter-spacing="2" fill="#00E5FF">02 · DESKTOP AUTOMATION</text>
+  <text x="470" y="158" font-size="20" font-weight="700" fill="#F8FAFC">ScreenAgent</text>
+  <text x="470" y="186" font-size="13" fill="#94A3B8">.NET 8 / WPF computer-use agent: OCR and</text>
+  <text x="470" y="206" font-size="13" fill="#94A3B8">UI-Automation awareness, voice and text</text>
+  <text x="470" y="226" font-size="13" fill="#94A3B8">input, LLM planning, scheduler, TTS.</text>
+  <path class="link" style="animation-delay:-1s" d="M470 256 h150" stroke="#00A7D1" stroke-opacity="0.6" fill="none"/>
+  <text x="470" y="288" class="m" font-size="11" fill="#00E5FF">C# · .NET 8 · OCR · LLM · Vosk</text>
+  <g stroke="#00A7D1" stroke-opacity="0.7" fill="none"><rect x="800" y="108" width="30" height="28" rx="4"/><line x1="806" y1="118" x2="824" y2="118"/><line x1="806" y1="126" x2="818" y2="126"/></g>
+</g>
+
+<g class="card" style="animation-delay:.46s"><rect x="852" y="92" width="390" height="228" rx="14" fill="url(#cardC)" stroke="#8B5CF6" stroke-opacity="0.55"/>
+  <text x="876" y="126" class="m" font-size="11" letter-spacing="2" fill="#8B5CF6">03 · PLATFORM / DATA</text>
+  <text x="876" y="158" font-size="20" font-weight="700" fill="#F8FAFC">verdant-farm-os</text>
+  <text x="876" y="186" font-size="13" fill="#94A3B8">Production-style management platform:</text>
+  <text x="876" y="206" font-size="13" fill="#94A3B8">PHP 8 and MySQL 8, KPI dashboard, reports,</text>
+  <text x="876" y="226" font-size="13" fill="#94A3B8">JSON API, authenticated sessions.</text>
+  <path class="link" style="animation-delay:-2s" d="M876 256 h150" stroke="#8B5CF6" stroke-opacity="0.6" fill="none"/>
+  <text x="876" y="288" class="m" font-size="11" fill="#8B5CF6">PHP 8 · MySQL 8 · REST · Dashboard</text>
+  <g stroke="#8B5CF6" stroke-opacity="0.75" fill="none"><ellipse cx="1200" cy="116" rx="16" ry="6"/><path d="M1184 116 v18 a16 6 0 0 0 32 0 v-18"/></g>
+</g>
+</svg>
