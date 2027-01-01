@@ -1,3 +1,20 @@
+## 2027-01-01 profile refresh
+
+A fresh audit covered all 50 public repositories and verified GitHub API metrics. The profile now
+positions Samson's current stack across cloud, automation, applied AI, full-stack development and
+digital forensics. Relic is featured alongside ScreenAgent, Verdant Farm OS and the portfolio.
+
+- Public repositories: **50**
+- Stars on public repositories: **42**
+- Public contributions in the last 12 months: **157**
+- Public repositories with descriptions: **11**
+- Public repositories with topics: **6**
+- Primary languages by bytes: **PHP, C#, CSS, Python, TypeScript, JavaScript, HTML, PowerShell, Astro**
+
+The sections below preserve the original 2026-12-31 audit as a historical baseline.
+
+---
+
 # Phase 1 — GitHub Account Audit
 
 **Account audited:** [`samsonmusyoka`](https://github.com/samsonmusyoka) · user id `180765551` · member since **7 Sep 2024**

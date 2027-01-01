@@ -2,9 +2,9 @@
   "$schema": "./schema/profile.schema.json",
   "meta": {
     "system": "SKMusyoka Profile Forge",
-    "version": "1.2.0",
-    "description": "Single source of truth for the GitHub profile identity. Edit this file, then run the profile-assets workflow to regenerate and validate the local SVG identity system.",
-    "updated": "2026-12-31"
+    "version": "1.3.0",
+    "description": "Single source of truth for the SKMusyoka GitHub profile, refreshed from all public repositories and verified GitHub metrics.",
+    "updated": "2027-01-01"
   },
   "identity": {
     "legal_name": "Samson Musyoka",
@@ -17,7 +17,7 @@
     "roles": [
       "CLOUD ENGINEER",
       "AUTOMATION ENGINEER",
-      "ICT AUTOMATION SPECIALIST"
+      "DIGITAL FORENSICS BUILDER"
     ]
   },
   "theme": {
@@ -39,52 +39,112 @@
   "tagline_rotation": [
     "Cloud Engineering",
     "Automation Engineering",
+    "Digital Forensics",
+    "Applied AI",
+    "Full-Stack Systems",
     "Infrastructure as Code",
-    "DevOps Engineering",
-    "Cloud Automation",
     "ICT Automation"
   ],
-  "specializations": ["Cloud Engineering", "Automation Engineering", "ICT Automation"],
+  "specializations": [
+    "Cloud Engineering",
+    "Automation Engineering",
+    "Digital Forensics",
+    "Applied AI"
+  ],
   "stack": {
-    "Automation & Agents": ["C#", ".NET 8", "WPF", "PowerShell", "n8n"],
-    "Cloud & Infrastructure": ["AWS", "Linux", "Networking", "CI / CD"],
-    "Backend & Data": ["PHP 8", "MySQL", "Python", "REST / API"],
-    "Frontend & Interfaces": ["TypeScript", "React", "Astro", "Tailwind"],
-    "Applied AI": ["LLM agents", "OCR", "RAG", "Vosk STT"],
-    "Quality & SEO": ["JSON-LD", "Semantic HTML", "PWA", "A11y"]
+    "Automation & Agents": [
+      "C#",
+      ".NET 8",
+      "WPF",
+      "PowerShell",
+      "n8n"
+    ],
+    "Cloud & Infrastructure": [
+      "AWS",
+      "Linux",
+      "Networking",
+      "IaC",
+      "CI/CD"
+    ],
+    "Backend & Data": [
+      "PHP 8",
+      "MySQL",
+      "Python",
+      "REST APIs"
+    ],
+    "Frontend & Interfaces": [
+      "TypeScript",
+      "React",
+      "Astro",
+      "Tailwind"
+    ],
+    "Applied AI": [
+      "LLM agents",
+      "OCR",
+      "RAG",
+      "Ollama"
+    ],
+    "Digital Forensics": [
+      "FAT/exFAT",
+      "NTFS",
+      "OpenCV",
+      "PyInstaller"
+    ],
+    "Quality & Delivery": [
+      "JSON-LD",
+      "PWA",
+      "Accessibility",
+      "Testing"
+    ]
   },
   "flagship_projects": [
     {
-      "name": "skmusyoka-portfolio",
-      "repo": "samsonmusyoka/skmusyoka-portfolio",
-      "category": "CLOUD / SEO / 3D",
-      "summary": "React Three Fiber particle-cloud hero, Framer Motion, Tailwind, JSON-LD Person schema and a PHP 8 backend."
-    },
-    {
       "name": "ScreenAgent",
       "repo": "samsonmusyoka/ScreenAgent",
-      "category": "DESKTOP AUTOMATION",
-      "summary": ".NET 8 / WPF computer-use agent with OCR and UI-Automation awareness, voice and text input, LLM planning, scheduler and TTS."
+      "category": "APPLIED AI / AUTOMATION",
+      "summary": ".NET 8 WPF computer-use agent with OCR, UI Automation, multi-provider LLM planning, scheduling and TTS."
+    },
+    {
+      "name": "recovery-digital-forensic-tool",
+      "repo": "samsonmusyoka/recovery-digital-forensic-tool",
+      "category": "DIGITAL FORENSICS",
+      "summary": "Relic: read-only USB and Android acquisition, deleted-file recovery, carving, deep media analysis and court reports."
     },
     {
       "name": "verdant-farm-os",
       "repo": "samsonmusyoka/verdant-farm-os",
-      "category": "PLATFORM / DATA",
-      "summary": "PHP 8 and MySQL 8 management platform with KPI dashboard, reports, JSON API and authenticated sessions."
+      "category": "FULL-STACK / DATA",
+      "summary": "PHP 8 and MySQL 8 farm management platform with dashboards, reports, sessions and JSON APIs."
+    },
+    {
+      "name": "skmusyoka-portfolio",
+      "repo": "samsonmusyoka/skmusyoka-portfolio",
+      "category": "WEB / CREATIVE ENGINEERING",
+      "summary": "React Three Fiber portfolio with Framer Motion, Tailwind, JSON-LD and a PHP backend."
     }
   ],
   "verified_metrics": {
-    "as_of": "2026-12-31",
-    "source": "GitHub REST API /users/samsonmusyoka and /search/repositories",
-    "public_repositories": 48,
-    "stars_earned": 4,
-    "contributions_last_12_months": 117,
+    "as_of": "2027-01-01",
+    "source": "GitHub REST API and GraphQL, public repositories only",
+    "public_repositories": 50,
+    "stars_earned": 42,
+    "contributions_last_12_months": 157,
     "contributions_source": "GitHub GraphQL contributionsCollection",
-    "repositories_with_description": 9,
-    "repositories_with_topics": 5,
+    "repositories_with_description": 11,
+    "repositories_with_topics": 6,
     "member_since": "2024-09-07",
-    "primary_languages_ranked": ["PHP", "C#", "TypeScript", "Python", "PowerShell"],
-    "notes": "48 includes the profile repository and a new samsonmusyoka-portfolio repository created on 2026-12-31. Counts are point-in-time."
+    "primary_languages_ranked": [
+      "PHP",
+      "C#",
+      "CSS",
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "PowerShell",
+      "Astro"
+    ],
+    "notes": "Public metrics only. Language ranking is by reported bytes across public repositories; contributions include public activity."
   },
   "integrity_rules": [
     "Do not fabricate stars, streaks, commits, trophies, certifications or employment history.",
